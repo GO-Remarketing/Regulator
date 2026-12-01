@@ -40,7 +40,7 @@ class Value
     {
         if (\is_object($this->value)) {
             // Preserve the legacy object hash format used for set comparisons.
-            return sprintf('%016x0000000000000000', spl_object_id($this->value));
+            return \sprintf('%016x0000000000000000', spl_object_id($this->value));
         } else {
             return serialize($this->value);
         }

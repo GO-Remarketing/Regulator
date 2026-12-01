@@ -89,7 +89,7 @@ class Context implements \ArrayAccess
     public function offsetGet($name)
     {
         if (!$this->offsetExists($name)) {
-            throw new \InvalidArgumentException(sprintf('Fact "%s" is not defined.', $name));
+            throw new \InvalidArgumentException(\sprintf('Fact "%s" is not defined.', $name));
         }
 
         $value = $this->values[$name];
@@ -125,7 +125,7 @@ class Context implements \ArrayAccess
     public function offsetSet($name, $value): void
     {
         if (isset($this->frozen[$name])) {
-            throw new \RuntimeException(sprintf('Cannot override frozen fact "%s".', $name));
+            throw new \RuntimeException(\sprintf('Cannot override frozen fact "%s".', $name));
         }
 
         $this->keys[$name]   = true;
@@ -207,7 +207,7 @@ class Context implements \ArrayAccess
     public function raw($name)
     {
         if (!$this->offsetExists($name)) {
-            throw new \InvalidArgumentException(sprintf('Fact "%s" is not defined.', $name));
+            throw new \InvalidArgumentException(\sprintf('Fact "%s" is not defined.', $name));
         }
 
         if (isset($this->frozen[$name])) {
